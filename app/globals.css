@@ -1,0 +1,292 @@
+/* =========================================================
+   아래 스타일은 index.html의 <style> 블록을 그대로 옮긴 것입니다.
+   디자인을 바꾸지 않기 위해 값/선택자를 임의로 수정하지 않았습니다.
+   ========================================================= */
+:root{
+  --bg:#FFFFFF;
+  --ink:#000000;
+  --hl:#FFE94A;        /* 형광펜 노랑 */
+  --hl-2:#FF5C38;      /* 마커 오렌지 */
+  --gray:#F2F2F2;
+  --muted:#6B6B6B;
+  --max:1060px;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:'Noto Sans KR', sans-serif;
+  display:flex; flex-direction:column; min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+main{flex:1;}
+.mono{font-family:'Space Mono', monospace;}
+.wrap{max-width:var(--max); margin:0 auto; padding:0 20px; width:100%;}
+button{font-family:inherit;}
+:focus-visible{outline:3px solid var(--hl-2); outline-offset:2px;}
+
+/* ===== 손그림 하이라이트 ===== */
+.hl-wrap{position:relative; display:inline-block;}
+.hl-wrap svg{
+  position:absolute; left:-4px; right:-4px; bottom:-10px;
+  width:calc(100% + 8px); height:16px; overflow:visible; z-index:-1;
+}
+.hl-wrap svg path{
+  stroke:var(--hl); stroke-width:11; fill:none;
+  stroke-linecap:round;
+  stroke-dasharray:1000; stroke-dashoffset:1000;
+  animation:draw .7s cubic-bezier(.4,0,.2,1) .25s forwards;
+}
+@keyframes draw{to{stroke-dashoffset:0;}}
+.marker{
+  background:linear-gradient(180deg, transparent 55%, var(--hl) 55%, var(--hl) 92%, transparent 92%);
+  padding:0 2px;
+}
+
+/* ===== HEADER ===== */
+header{
+  position:sticky; top:0; z-index:50;
+  background:var(--bg); border-bottom:3px solid var(--ink);
+}
+.header-inner{display:flex; align-items:center; justify-content:space-between; height:62px;}
+.logo{
+  display:flex; align-items:center; gap:10px;
+  background:none; border:none; cursor:pointer; padding:0;
+}
+.logo-mark{
+  width:32px; height:32px; background:var(--ink); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:900; font-size:15px;
+  box-shadow:3px 3px 0 var(--hl-2);
+}
+.logo-text{font-weight:900; font-size:18px; letter-spacing:-0.02em;}
+.header-loc{
+  display:none; align-items:center; gap:8px;
+  font-family:'Space Mono', monospace; font-size:12px;
+  border:2px solid var(--ink); padding:5px 10px;
+  background:var(--hl);
+}
+.header-loc.show{display:flex;}
+
+/* ===== SCREEN 1 ===== */
+#searchScreen{
+  min-height:calc(100vh - 62px);
+  display:flex; align-items:center; justify-content:center; padding:40px 20px;
+}
+.search-box{width:100%; max-width:520px;}
+.kicker{
+  font-family:'Space Mono', monospace; font-size:11px; font-weight:700;
+  letter-spacing:.14em; text-transform:uppercase;
+  border:2px solid var(--ink); padding:5px 10px; display:inline-block; margin-bottom:22px;
+}
+h1.title{
+  font-size:clamp(30px,5.5vw,46px); font-weight:900; line-height:1.28;
+  letter-spacing:-0.03em; margin:0 0 30px;
+}
+
+.field-card{
+  border:3px solid var(--ink); background:var(--bg);
+  padding:24px; box-shadow:9px 9px 0 var(--ink);
+}
+.field{margin-bottom:18px;}
+.field label{
+  display:flex; align-items:center; gap:8px;
+  font-family:'Space Mono', monospace; font-size:11px; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase; margin-bottom:7px;
+}
+.field label .n{
+  width:19px; height:19px; background:var(--ink); color:#fff;
+  display:flex; align-items:center; justify-content:center; font-size:10px;
+}
+select{
+  width:100%; padding:14px 40px 14px 14px; border:2px solid var(--ink); border-radius:0;
+  background:var(--bg); font-family:inherit; font-size:15px; font-weight:500; color:var(--ink);
+  appearance:none; cursor:pointer;
+  background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="10"><path d="M2 2l6 6 6-6" stroke="black" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>');
+  background-repeat:no-repeat; background-position:right 14px center;
+}
+select:disabled{
+  background-color:var(--gray); color:#A8A8A8; border-color:#C4C4C4; cursor:not-allowed;
+  background-image:none;
+}
+.search-btn{
+  width:100%; margin-top:6px; padding:17px; border:3px solid var(--ink); border-radius:0;
+  background:var(--hl); font-size:17px; font-weight:900; cursor:pointer;
+  box-shadow:6px 6px 0 var(--ink);
+  transition:transform .1s, box-shadow .1s;
+}
+.search-btn:not(:disabled):hover{transform:translate(3px,3px); box-shadow:3px 3px 0 var(--ink);}
+.search-btn:not(:disabled):active{transform:translate(6px,6px); box-shadow:0 0 0 var(--ink);}
+.search-btn:disabled{
+  background:var(--gray); border-color:#C4C4C4; color:#A8A8A8; box-shadow:none; cursor:not-allowed;
+}
+.search-hint{
+  font-family:'Space Mono', monospace; font-size:11px; color:var(--muted);
+  text-align:center; margin-top:16px; letter-spacing:.03em;
+}
+
+/* ===== SCREEN 2 ===== */
+#resultScreen{display:none;}
+.filter-bar{
+  position:sticky; top:62px; z-index:40;
+  background:var(--bg); border-bottom:3px solid var(--ink); padding:14px 0;
+}
+.filter-row{display:flex; gap:8px; align-items:center; flex-wrap:wrap;}
+.filter-row select{
+  width:auto; min-width:126px; padding:10px 34px 10px 12px; font-size:13px; font-weight:700;
+}
+.kw-input{
+  flex:1; min-width:150px; padding:11px 14px; border:2px solid var(--ink); border-radius:0;
+  font-family:inherit; font-size:13px; background:var(--bg);
+}
+.kw-input::placeholder{color:#9B9B9B;}
+
+.result-meta{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:26px 0 16px; flex-wrap:wrap; gap:8px;
+}
+.result-meta .label{font-size:19px; font-weight:900; letter-spacing:-0.02em;}
+.result-meta .count{
+  font-family:'Space Mono', monospace; font-size:12px; font-weight:700;
+  border:2px solid var(--ink); padding:5px 10px; background:var(--hl);
+}
+
+.list{display:flex; flex-direction:column; gap:-2px; padding-bottom:70px;}
+.rcard{
+  border:2px solid var(--ink); background:var(--bg); margin-bottom:-2px;
+  padding:16px 18px; display:flex; align-items:center; gap:15px; cursor:pointer;
+  position:relative; transition:background .1s;
+}
+.rcard:hover{background:var(--hl); z-index:2;}
+.rcard .idx{
+  font-family:'Space Mono', monospace; font-size:12px; font-weight:700;
+  width:34px; flex:none; color:var(--muted);
+}
+.rcard:hover .idx{color:var(--ink);}
+.rcard .info{flex:1; min-width:0;}
+.rcard h4{margin:0 0 3px; font-size:16px; font-weight:900; letter-spacing:-0.01em;}
+.rcard .addr{font-size:12.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.rcard:hover .addr{color:var(--ink);}
+.rcard .meta-r{display:flex; align-items:center; gap:10px; flex:none;}
+.tag{
+  font-family:'Space Mono', monospace; font-size:10px; font-weight:700;
+  padding:4px 8px; border:2px solid var(--ink); white-space:nowrap; background:var(--bg);
+}
+.tel-btn{
+  width:36px; height:36px; border:2px solid var(--ink); background:var(--bg);
+  display:flex; align-items:center; justify-content:center;
+  text-decoration:none; color:var(--ink); font-size:14px; flex:none;
+}
+.tel-btn:hover{background:var(--hl-2); color:#fff;}
+
+.empty-state, .skeleton-wrap{padding:50px 0;}
+.empty-state{
+  border:3px dashed var(--ink); padding:44px 24px; text-align:center;
+}
+.empty-state p{font-size:16px; font-weight:700; margin:0 0 18px;}
+.empty-state button{
+  padding:13px 22px; border:3px solid var(--ink); background:var(--hl);
+  font-weight:900; font-size:14px; cursor:pointer; box-shadow:4px 4px 0 var(--ink);
+}
+.empty-state button:hover{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink);}
+.skeleton{
+  height:70px; border:2px solid #D8D8D8; margin-bottom:-2px;
+  background:linear-gradient(90deg,#F7F7F7 25%,#EDEDED 37%,#F7F7F7 63%);
+  background-size:400% 100%; animation:shine 1.2s infinite;
+}
+@keyframes shine{0%{background-position:100% 0;}100%{background-position:0 0;}}
+
+/* ===== DETAIL ===== */
+#overlay{display:none; position:fixed; inset:0; background:rgba(0,0,0,0.45); z-index:70;}
+#detailSheet{
+  position:fixed; z-index:71; background:var(--bg);
+  right:0; top:0; bottom:0; width:400px; max-width:92vw;
+  border-left:4px solid var(--ink);
+  transform:translateX(100%); transition:transform .22s cubic-bezier(.4,0,.2,1);
+  display:flex; flex-direction:column;
+}
+#detailSheet.open{transform:translateX(0);}
+.detail-head{
+  display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+  padding:20px; border-bottom:3px solid var(--ink); background:var(--hl);
+}
+.detail-head h3{margin:0; font-size:20px; font-weight:900; letter-spacing:-0.02em; line-height:1.3;}
+.close-btn{
+  width:34px; height:34px; border:2px solid var(--ink); background:var(--bg);
+  font-size:15px; font-weight:700; cursor:pointer; flex:none;
+}
+.close-btn:hover{background:var(--ink); color:#fff;}
+.detail-body{padding:20px; overflow-y:auto; flex:1;}
+.detail-map{
+  height:140px; border:2px dashed var(--ink); margin-bottom:20px;
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Space Mono', monospace; font-size:11px; color:var(--muted); letter-spacing:.08em;
+}
+.detail-row{display:flex; gap:12px; padding:13px 0; border-bottom:2px solid var(--ink); font-size:14px;}
+.detail-row:first-of-type{border-top:2px solid var(--ink);}
+.detail-row .k{
+  width:64px; flex:none; font-family:'Space Mono', monospace; font-size:10px;
+  font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding-top:2px;
+}
+.detail-row .v{font-weight:500;}
+.detail-actions{display:flex; gap:10px; margin-top:22px;}
+.detail-actions a, .detail-actions button{
+  flex:1; text-align:center; padding:14px; border:3px solid var(--ink); border-radius:0;
+  font-weight:900; font-size:14px; text-decoration:none; cursor:pointer; color:var(--ink);
+  box-shadow:4px 4px 0 var(--ink); background:var(--bg);
+}
+.detail-actions .call-btn{background:var(--hl-2); color:#fff;}
+.detail-actions a:hover, .detail-actions button:hover{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink);}
+
+/* ===== FOOTER ===== */
+footer{border-top:3px solid var(--ink); padding:20px 0;}
+.footer-inner{
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+  font-family:'Space Mono', monospace; font-size:10.5px; letter-spacing:.03em; color:var(--muted);
+}
+.footer-inner a{color:var(--ink); text-decoration:none; margin-left:16px; border-bottom:2px solid var(--hl);}
+
+@media (max-width:640px){
+  .field-card{box-shadow:6px 6px 0 var(--ink); padding:20px;}
+  #detailSheet{
+    width:100%; max-width:100%; top:auto; left:0; right:0; bottom:0; height:84vh;
+    border-left:none; border-top:4px solid var(--ink);
+    transform:translateY(100%);
+  }
+  #detailSheet.open{transform:translateY(0);}
+  .rcard .addr{max-width:150px;}
+  .rcard .idx{display:none;}
+  .filter-row select{min-width:104px; flex:1;}
+  .kw-input{flex-basis:100%;}
+}
+
+/* =========================================================
+   아래부터는 index.html 목업에는 없던 요소입니다.
+   PRD 기능 요구사항(FR-07 페이지네이션, FR-10 오류 상태)을 채우기 위해
+   추가했으며, 기존 디자인 시스템(색상 변수·굵은 테두리·각진 그림자)을
+   그대로 따라서 어색하게 튀지 않도록 만들었습니다.
+   ========================================================= */
+.pagination{
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  padding:30px 0 60px; flex-wrap:wrap;
+}
+.page-btn{
+  min-width:36px; height:36px; padding:0 10px; border:2px solid var(--ink);
+  background:var(--bg); font-family:'Space Mono', monospace; font-size:13px; font-weight:700;
+  cursor:pointer;
+}
+.page-btn:hover:not(:disabled){background:var(--hl);}
+.page-btn.active{background:var(--ink); color:#fff; cursor:default;}
+.page-btn:disabled{opacity:.35; cursor:not-allowed;}
+.page-gap{padding:0 4px; color:var(--muted);}
+
+.call-btn.disabled{opacity:.5; cursor:not-allowed;}
+
+.error-state{
+  border:3px dashed var(--hl-2); padding:44px 24px; text-align:center;
+}
+.error-state p{font-size:15px; font-weight:700; margin:0 0 18px; color:var(--hl-2);}
+.error-state button{
+  padding:13px 22px; border:3px solid var(--ink); background:var(--bg);
+  font-weight:900; font-size:14px; cursor:pointer; box-shadow:4px 4px 0 var(--ink);
+}
+.error-state button:hover{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--ink);}
